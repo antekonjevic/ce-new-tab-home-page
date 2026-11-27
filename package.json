@@ -1,0 +1,26 @@
+{
+  "name": "nook",
+  "version": "0.1.0",
+  "description": "A private home tab for Chrome: sites side by side in resizable panes, plus markdown notes. Everything stays on your device.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Ante Konjevic",
+  "homepage": "https://github.com/antekonjevic/ce-new-tab-home-page#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antekonjevic/ce-new-tab-home-page.git"
+  },
+  "bugs": {
+    "url": "https://github.com/antekonjevic/ce-new-tab-home-page/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "icons": "node scripts/make-icons.mjs",
+    "prepackage": "npm test",
+    "package": "rm -rf dist && mkdir dist && zip -rq dist/nook.zip manifest.json background.js newtab.html styles.css js icons LICENSE THIRD_PARTY_NOTICES.md -x '*.DS_Store' && echo 'Created dist/nook.zip'"
+  }
+}

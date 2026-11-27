@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span class="brand"><img src="icons/icon-32.png" alt="" width="18" height="18">Nook</span>
+        <button type="button" class="icon-btn" id="new-note" title="New note" aria-label="New note"
+          data-icon="plus"></button>
+      </div>
+      <input id="note-search" class="search" type="search" placeholder="Search notes"
+        autocomplete="off">
+      <ul id="note-list" class="note-list"></ul>
+      <div class="sidebar-foot">
+        <button type="button" class="btn" id="export-btn"
+          title="Download all notes and panes as JSON" data-icon="download">Export</button>
+        <button type="button" class="btn" id="import-btn" title="Load a JSON backup"
+          data-icon="upload">Import</button>
+        <button type="button" class="icon-btn" id="theme-btn"></button>
+        <button type="button" class="icon-btn" id="settings-btn" title="Settings"
+          aria-label="Settings" data-icon="settings"></button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="sidebar-btn" title="Toggle sidebar"
+          aria-label="Toggle sidebar" data-icon="sidebar"></button>
+        <form id="open-form" class="open-form" autocomplete="off">
+          <input id="url-input" placeholder="Open a site, e.g. example.com" spellcheck="false"
+            aria-label="Web address">
+          <select id="new-width" title="Width for the new pane"
+            aria-label="Width for the new pane"></select>
+          <button type="submit" class="btn primary">Open</button>
+        </form>
+      </header>
+
+      <div id="embed-notice" class="notice" role="note" hidden>
+        <span>Some sites refuse to load inside panes. Nook can allow them, after Chrome asks you
+          to confirm.</span>
+        <button type="button" class="btn primary small" id="embed-allow">Allow</button>
+        <button type="button" class="btn small" id="embed-dismiss">Not now</button>
+      </div>
+
+      <section id="panes" class="panes">
+        <div id="empty" class="empty">
+          <h2>Nothing open</h2>
+          <p>Type a web address above to open a site, or pick a note from the sidebar.</p>
+          <p class="hint">Press <kbd>/</kbd> to jump to the address bar</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="icon-btn" value="" title="Close" aria-label="Close" data-icon="x"></button>
+      </div>
+
+      <label class="setting switch-row">
+        <span class="setting-text">
+          <strong>Allow sites that block embedding</strong>
+          <small>Many sites refuse to load inside panes. Turning this on lets Nook remove that
+            block, only for panes inside Nook tabs. Chrome asks you to confirm, and you can turn
+            it off at any time.</small>
+        </span>
+        <input type="checkbox" id="embed-toggle" class="switch">
+      </label>
+
+      <label class="setting select-row">
+        <span class="setting-text"><strong>Theme</strong></span>
+        <select id="theme-select">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+
+      <div class="setting">
+        <span class="setting-text">
+          <strong>Your data</strong>
+          <small>Notes and panes are stored only in this Chrome profile and never uploaded
+            anywhere. Uninstalling Nook deletes them, so export a backup first.</small>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ask">
+    <form method="dialog">
+      <p id="ask-msg"></p>
+      <p id="ask-detail"></p>
+      <div id="ask-btns" class="ask-btns"></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

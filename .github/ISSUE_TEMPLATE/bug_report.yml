@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in Nook doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: chrome
+    attributes:
+      label: Chrome version
+      description: Shown at chrome://version
+      placeholder: e.g. 158.0.8127.37
+    validations:
+      required: true
+  - type: input
+    id: nook
+    attributes:
+      label: Nook version
+      description: Shown on Nook's card in chrome://extensions
+      placeholder: e.g. 0.1.0
+  - type: dropdown
+    id: embedding
+    attributes:
+      label: Is "Allow sites that block embedding" on?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+  - type: input
+    id: site
+    attributes:
+      label: Site, if it's about a pane
+      description: The address that misbehaves. Leave out anything private.
